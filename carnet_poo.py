@@ -29,7 +29,37 @@ class carnet:
     def afficher_tout(self):
         for contact in self.contacts:
             contact.afficher()
-
+            
+    def supprimer(self  ):
+        nomx=input("Mettez le contact a supprimer")
+        trouve=False
+        for contact in self.contacts :
+            if nomx==contact.nom or nomx==str(contact.num):
+                trouve=True
+                self.contacts.remove(contact)
+                self.sauvegarder()
+                print("Contact supprimer !!")
+    def modifier(self):
+        nomy=input("Mettez le contact a modifier: ")
+        trouve=False 
+        for contact in self.contacts:
+            if nomy==contact.nom or nomy==str(contact.num):
+                trouve=True
+                while True:
+                    try:
+                        newnum=int(input("Entrer le nouveau numero : "))
+                        break       
+                    except ValueError:
+                        print("le numero doit etres uniquement des chiffres")
+                newnom=input("Entrer le nouveau nom  : ") 
+                contact.num=newnum
+                contact.nom=newnom
+                self.sauvegarder()
+                print("Contact modifier!!")
+        if not trouve:
+            print("Contact non existant !")                        
+                             
+                                                                 
     def sauvegarder(self):
         import json
         liste_dicts = []
@@ -56,6 +86,8 @@ def menu():
     print("1.Ajouter ")
     print("2.Afficher ")
     print("3.Rechercher ")
+    print("4.Supprimer")
+    print("5.Modifier")
     print("0.Quitter.")
     choix = int(input("Entrer votre choix : "))
     return choix
@@ -81,6 +113,10 @@ while True:
         mon_carnet.afficher_tout()
     elif choix == 3:
         mon_carnet.Rechercher()
+    elif choix==4:
+        mon_carnet.supprimer()   
+    elif choix==5:
+        mon_carnet.modifier()        
     elif choix == 0:
         print("Au revoir")
         break
